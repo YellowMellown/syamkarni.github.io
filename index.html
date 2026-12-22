@@ -47,7 +47,7 @@ nav button{padding:3px 9px;white-space:nowrap}
 <script>document.documentElement.className='js'</script>
 </head>
 <body>
-<header><i></i><i></i><i></i><span>syam — zsh</span><button id="toggle">plain view</button></header>
+<header><i></i><i></i><i></i><span>guest@syams-lab</span><button id="toggle">plain view</button></header>
 
 <nav class="term" aria-label="Commands">
   <button data-c="about">about</button><button data-c="experience">experience</button><button data-c="projects">projects</button><button data-c="skills">skills</button><button data-c="certs">certs</button><button data-c="contact">contact</button><button data-c="resume">resume</button><button data-c="help">help</button>
@@ -134,7 +134,7 @@ nav button{padding:3px 9px;white-space:nowrap}
 </main>
 
 <form id="line" class="term" autocomplete="off">
-  <label class="prompt" for="in">syam@is-a.dev ~ %</label>
+  <label class="prompt" for="in">guest@syams-lab ~ $</label>
   <input id="in" type="text" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="type help">
 </form>
 
@@ -149,7 +149,7 @@ function show(id){var c=$(id).cloneNode(true);c.removeAttribute('id');out.append
 function run(raw){
   var cmd=raw.trim();if(!cmd)return;
   hist.push(cmd);pos=hist.length;
-  var echo=add('','cmd'),s=document.createElement('span');s.className='prompt';s.textContent='syam@is-a.dev ~ % ';echo.appendChild(s);echo.appendChild(document.createTextNode(cmd));
+  var echo=add('','cmd'),s=document.createElement('span');s.className='prompt';s.textContent='guest@syams-lab ~ $ ';echo.appendChild(s);echo.appendChild(document.createTextNode(cmd));
   var c=cmd.toLowerCase().replace(/\s+/g,' ');
   if(c==='clear'){out.textContent='';return}
   if(pages.indexOf(c)>-1)show(c);
