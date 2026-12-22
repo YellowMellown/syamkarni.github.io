@@ -2,16 +2,21 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
 <title>Syam Karni Datta · Software Development Engineer</title>
 <meta name="description" content="Uppalapati Syam Karni Datta, Software Development Engineer: Java, Spring Boot, microservices and application security. Bengaluru, India.">
 <style>
 :root{--bg:#0b0f0c;--fg:#cfe8d3;--dim:#7d9a84;--acc:#4ade80;--amb:#fbbf24;--line:#1f2a22}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{background:var(--bg);color:var(--fg)}
-body{font:15px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,"DejaVu Sans Mono",monospace;padding:16px 16px 40px;max-width:860px;margin:0 auto;overflow-wrap:anywhere}
+html,body{height:100%}
+body{font:14px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,"DejaVu Sans Mono",monospace;overflow-wrap:anywhere}
 a{color:var(--amb)}
-header{display:flex;justify-content:space-between;gap:12px;color:var(--dim);border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:12px}
+header{display:flex;align-items:center;gap:8px;color:var(--dim);background:#161d18;border-bottom:1px solid var(--line);padding:8px 12px;flex:none}
+header i{width:12px;height:12px;border-radius:50%;background:#ff5f57;flex:none}
+header i+i{background:#febc2e}
+header i+i+i{background:#28c840}
+header span{flex:1;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 button{font:inherit;color:var(--acc);background:none;border:1px solid var(--line);border-radius:6px;padding:6px 12px;cursor:pointer}
 button:hover,button:focus-visible{border-color:var(--acc)}
 h1,h2,h3{font-size:1em;color:var(--acc)}
@@ -22,31 +27,33 @@ ul{padding-left:18px}
 .cmd{margin-top:14px}
 .prompt{color:var(--acc);white-space:nowrap}
 .err{color:var(--amb)}
-#line{display:flex;gap:8px;align-items:baseline;margin-top:14px}
+#line{display:flex;gap:8px;align-items:baseline;padding:8px 12px 12px;flex:none}
 #in{flex:1;min-width:0;background:none;border:0;outline:0;color:var(--fg);font:16px ui-monospace,Menlo,Consolas,monospace;caret-color:var(--acc)}
-nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+nav{gap:6px;padding:6px 12px;border-bottom:1px solid var(--line);overflow-x:auto;flex:none}
+nav button{padding:3px 9px;white-space:nowrap}
+#plain{padding:4px 16px 32px;max-width:860px;margin:0 auto}
 .term{display:none}
-.js .term{display:block}
-.js #line.term,.js nav.term{display:flex}
-.js #plain{display:none}
-.js.plain #plain{display:block}
-.js.plain .term{display:none}
-#toggle{display:none}
+#toggle{display:none;flex:none;padding:2px 8px}
+.js body{display:flex;flex-direction:column;height:100vh;height:100dvh;overflow:hidden}
 .js #toggle{display:inline-block}
+.js nav.term,.js #line.term{display:flex}
+.js #screen{display:flex;flex:1;min-height:0;overflow-y:auto;flex-direction:column}
+.js #out{margin-top:auto;padding:8px 12px 0}
+.js #plain{display:none}
+.js.plain body{height:auto;overflow:auto;display:block}
+.js.plain #plain{display:block}
+.js.plain .term{display:none!important}
+@media(min-width:900px){.js:not(.plain) body{width:860px;height:86vh;margin:7vh auto;border:1px solid var(--line);border-radius:10px}}
 </style>
 <script>document.documentElement.className='js'</script>
 </head>
 <body>
-<header><span>syam@is-a.dev</span><button id="toggle">skip the terminal</button></header>
+<header><i></i><i></i><i></i><span>syam — zsh</span><button id="toggle">plain view</button></header>
 
-<div id="out" class="term" aria-live="polite"></div>
-<form id="line" class="term" autocomplete="off">
-  <label class="prompt" for="in">~$</label>
-  <input id="in" type="text" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="type help">
-</form>
 <nav class="term" aria-label="Commands">
   <button data-c="about">about</button><button data-c="experience">experience</button><button data-c="projects">projects</button><button data-c="skills">skills</button><button data-c="certs">certs</button><button data-c="contact">contact</button><button data-c="resume">resume</button><button data-c="help">help</button>
 </nav>
+<div id="screen" class="term"><div id="out" aria-live="polite"></div></div>
 
 <!-- All site content lives here once; the terminal prints copies of these sections. -->
 <main id="plain">
@@ -127,6 +134,11 @@ nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
 </section>
 </main>
 
+<form id="line" class="term" autocomplete="off">
+  <label class="prompt" for="in">syam@is-a.dev ~ %</label>
+  <input id="in" type="text" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="type help">
+</form>
+
 <script>
 (function(){
 var $=function(i){return document.getElementById(i)},out=$('out'),input=$('in'),root=document.documentElement;
@@ -138,7 +150,7 @@ function show(id){var c=$(id).cloneNode(true);c.removeAttribute('id');out.append
 function run(raw){
   var cmd=raw.trim();if(!cmd)return;
   hist.push(cmd);pos=hist.length;
-  var echo=add('','cmd'),s=document.createElement('span');s.className='prompt';s.textContent='~$ ';echo.appendChild(s);echo.appendChild(document.createTextNode(cmd));
+  var echo=add('','cmd'),s=document.createElement('span');s.className='prompt';s.textContent='syam@is-a.dev ~ % ';echo.appendChild(s);echo.appendChild(document.createTextNode(cmd));
   var c=cmd.toLowerCase().replace(/\s+/g,' ');
   if(c==='clear'){out.textContent='';return}
   if(pages.indexOf(c)>-1)show(c);
@@ -151,7 +163,7 @@ function run(raw){
   else if(c==='sudo hire-me'){add('[sudo] access granted. Opening a channel...');show('contact')}
   else if(c.indexOf('sudo')===0)add('Permission denied. Try: sudo hire-me','err');
   else add(cmd+': command not found. Try help','err');
-  echo.scrollIntoView({block:'start'});
+  $('screen').scrollTop=$('screen').scrollHeight;
 }
 $('line').addEventListener('submit',function(e){e.preventDefault();run(input.value);input.value=''});
 input.addEventListener('keydown',function(e){
@@ -159,9 +171,11 @@ input.addEventListener('keydown',function(e){
   else if(e.key==='Tab'&&input.value&&!e.shiftKey){var m=names.filter(function(n){return n.indexOf(input.value.toLowerCase())===0});if(m.length===1){e.preventDefault();input.value=m[0]}}
 });
 document.querySelector('nav').addEventListener('click',function(e){var c=e.target.getAttribute('data-c');if(c)run(c)});
-$('toggle').addEventListener('click',function(){var p=root.classList.toggle('plain');this.textContent=p?'back to terminal':'skip the terminal';window.scrollTo(0,0)});
-show('whoami');add('Type help, or tap a command below.','dim');
-if(window.matchMedia('(pointer:fine)').matches)input.focus({preventScroll:true});
+$('toggle').addEventListener('click',function(){var p=root.classList.toggle('plain');this.textContent=p?'terminal':'plain view';window.scrollTo(0,0)});
+show('whoami');add('Type help, or tap a command above.','dim');
+var fine=window.matchMedia('(pointer:fine)').matches;
+if(fine)input.focus({preventScroll:true});
+document.addEventListener('click',function(e){if(fine&&!root.classList.contains('plain')&&!e.target.closest('a,button')&&!String(getSelection()))input.focus({preventScroll:true})});
 })();
 </script>
 </body>
