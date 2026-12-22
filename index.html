@@ -1,288 +1,168 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>syamkarni's Digital Realm</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            min-height: 100vh;
-            overflow-x: hidden;
-            position: relative;
-        }
-
-        /* Animated background particles */
-        .particles {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
-            z-index: -1;
-        }
-
-        .particle {
-            position: absolute;
-            background: rgba(255, 255, 255, 0.1);
-            border-radius: 50%;
-            animation: float 6s ease-in-out infinite;
-        }
-
-        .particle:nth-child(1) { left: 20%; animation-delay: 0s; width: 8px; height: 8px; }
-        .particle:nth-child(2) { left: 40%; animation-delay: 2s; width: 12px; height: 12px; }
-        .particle:nth-child(3) { left: 60%; animation-delay: 4s; width: 6px; height: 6px; }
-        .particle:nth-child(4) { left: 80%; animation-delay: 1s; width: 10px; height: 10px; }
-        .particle:nth-child(5) { left: 10%; animation-delay: 3s; width: 14px; height: 14px; }
-
-        @keyframes float {
-            0%, 100% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
-            10% { opacity: 1; }
-            90% { opacity: 1; }
-            100% { transform: translateY(-100px) rotate(360deg); opacity: 0; }
-        }
-
-        /* Main container */
-        .container {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-            padding: 20px;
-        }
-
-        /* Main card */
-        .card {
-            background: rgba(255, 255, 255, 0.1);
-            backdrop-filter: blur(10px);
-            border-radius: 20px;
-            padding: 60px 40px;
-            text-align: center;
-            box-shadow: 0 25px 45px rgba(0, 0, 0, 0.1);
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            max-width: 600px;
-            width: 100%;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -100%;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
-            animation: shine 3s infinite;
-        }
-
-        @keyframes shine {
-            0% { left: -100%; }
-            100% { left: 100%; }
-        }
-
-        /* Title styling */
-        .title {
-            font-size: 3.5rem;
-            font-weight: 800;
-            color: #fff;
-            margin-bottom: 20px;
-            text-transform: uppercase;
-            letter-spacing: 3px;
-            position: relative;
-            z-index: 1;
-        }
-
-        .highlight {
-            background: linear-gradient(45deg, #ff6b6b, #4ecdc4, #45b7d1, #96ceb4, #feca57);
-            background-size: 400% 400%;
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            animation: gradient 4s ease infinite;
-        }
-
-        @keyframes gradient {
-            0%, 100% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
-        }
-
-        /* Subtitle */
-        .subtitle {
-            font-size: 1.4rem;
-            color: rgba(255, 255, 255, 0.8);
-            margin-bottom: 30px;
-            font-weight: 300;
-            letter-spacing: 1px;
-        }
-
-        /* Cool border animation */
-        .animated-border {
-            position: relative;
-            display: inline-block;
-            padding: 15px 30px;
-            background: transparent;
-            border: 2px solid;
-            border-image: linear-gradient(45deg, #ff6b6b, #4ecdc4, #45b7d1, #96ceb4) 1;
-            border-radius: 10px;
-            color: #fff;
-            font-size: 1.1rem;
-            margin-top: 20px;
-            animation: borderGlow 2s ease-in-out infinite alternate;
-        }
-
-        @keyframes borderGlow {
-            from { box-shadow: 0 0 5px rgba(255, 255, 255, 0.3); }
-            to { box-shadow: 0 0 20px rgba(255, 255, 255, 0.6); }
-        }
-
-        /* Interactive elements */
-        .emoji {
-            font-size: 2rem;
-            display: inline-block;
-            margin: 0 10px;
-            animation: bounce 2s infinite;
-            cursor: pointer;
-            transition: transform 0.3s ease;
-        }
-
-        .emoji:hover {
-            transform: scale(1.2) rotate(10deg);
-        }
-
-        @keyframes bounce {
-            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
-            40% { transform: translateY(-10px); }
-            60% { transform: translateY(-5px); }
-        }
-
-        /* Pulsing effect */
-        .pulse {
-            animation: pulse 2s infinite;
-        }
-
-        @keyframes pulse {
-            0% { transform: scale(1); }
-            50% { transform: scale(1.05); }
-            100% { transform: scale(1); }
-        }
-
-        /* Responsive design */
-        @media (max-width: 768px) {
-            .title {
-                font-size: 2.5rem;
-                letter-spacing: 2px;
-            }
-            
-            .card {
-                padding: 40px 20px;
-                margin: 10px;
-            }
-            
-            .subtitle {
-                font-size: 1.1rem;
-            }
-        }
-
-        @media (max-width: 480px) {
-            .title {
-                font-size: 2rem;
-                letter-spacing: 1px;
-            }
-            
-            .emoji {
-                font-size: 1.5rem;
-            }
-        }
-
-        /* Cool footer */
-        .footer {
-            position: fixed;
-            bottom: 20px;
-            left: 50%;
-            transform: translateX(-50%);
-            color: rgba(255, 255, 255, 0.6);
-            font-size: 0.9rem;
-            font-weight: 300;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Syam Karni Datta · Software Development Engineer</title>
+<meta name="description" content="Uppalapati Syam Karni Datta, Software Development Engineer: Java, Spring Boot, microservices and application security. Bengaluru, India.">
+<style>
+:root{--bg:#0b0f0c;--fg:#cfe8d3;--dim:#7d9a84;--acc:#4ade80;--amb:#fbbf24;--line:#1f2a22}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg);color:var(--fg)}
+body{font:15px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,"DejaVu Sans Mono",monospace;padding:16px 16px 40px;max-width:860px;margin:0 auto;overflow-wrap:anywhere}
+a{color:var(--amb)}
+header{display:flex;justify-content:space-between;gap:12px;color:var(--dim);border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:12px}
+button{font:inherit;color:var(--acc);background:none;border:1px solid var(--line);border-radius:6px;padding:6px 12px;cursor:pointer}
+button:hover,button:focus-visible{border-color:var(--acc)}
+h1,h2,h3{font-size:1em;color:var(--acc)}
+h2{margin:18px 0 6px}
+h3{color:var(--fg);margin-top:10px}
+ul{padding-left:18px}
+.dim{color:var(--dim)}
+.cmd{margin-top:14px}
+.prompt{color:var(--acc);white-space:nowrap}
+.err{color:var(--amb)}
+#line{display:flex;gap:8px;align-items:baseline;margin-top:14px}
+#in{flex:1;min-width:0;background:none;border:0;outline:0;color:var(--fg);font:16px ui-monospace,Menlo,Consolas,monospace;caret-color:var(--acc)}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.term{display:none}
+.js .term{display:block}
+.js #line.term,.js nav.term{display:flex}
+.js #plain{display:none}
+.js.plain #plain{display:block}
+.js.plain .term{display:none}
+#toggle{display:none}
+.js #toggle{display:inline-block}
+</style>
+<script>document.documentElement.className='js'</script>
 </head>
 <body>
-    <div class="particles">
-        <div class="particle"></div>
-        <div class="particle"></div>
-        <div class="particle"></div>
-        <div class="particle"></div>
-        <div class="particle"></div>
-    </div>
+<header><span>syam@is-a.dev</span><button id="toggle">skip the terminal</button></header>
 
-    <div class="container">
-        <div class="card pulse">
-            <h1 class="title">
-                This Belongs To 
-                <span class="highlight">SYAMKARNI</span>
-            </h1>
-            
-            <p class="subtitle">
-                Welcome to my digital realm
-                <span class="emoji">🚀</span>
-                <span class="emoji">✨</span>
-                <span class="emoji">💫</span>
-            </p>
-            
-            <div class="animated-border">
-                Crafted with passion & code
-            </div>
-        </div>
-    </div>
+<div id="out" class="term" aria-live="polite"></div>
+<form id="line" class="term" autocomplete="off">
+  <label class="prompt" for="in">~$</label>
+  <input id="in" type="text" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="type help">
+</form>
+<nav class="term" aria-label="Commands">
+  <button data-c="about">about</button><button data-c="experience">experience</button><button data-c="projects">projects</button><button data-c="skills">skills</button><button data-c="certs">certs</button><button data-c="contact">contact</button><button data-c="resume">resume</button><button data-c="help">help</button>
+</nav>
 
-    <div class="footer">
-        © 2024 syamkarni • Made with 💜
-    </div>
+<!-- All site content lives here once; the terminal prints copies of these sections. -->
+<main id="plain">
+<section id="whoami">
+<h1>Uppalapati Syam Karni Datta</h1>
+<p>Software Development Engineer · Java, Spring Boot, Microservices · Bengaluru, India</p>
+<p class="dim">Backend engineer with a cyber security degree.</p>
+</section>
 
-    <script>
-        // Add some interactivity
-        document.addEventListener('DOMContentLoaded', function() {
-            const emojis = document.querySelectorAll('.emoji');
-            const card = document.querySelector('.card');
-            
-            // Make emojis interactive
-            emojis.forEach(emoji => {
-                emoji.addEventListener('click', function() {
-                    this.style.transform = 'scale(1.5) rotate(360deg)';
-                    setTimeout(() => {
-                        this.style.transform = '';
-                    }, 500);
-                });
-            });
-            
-            // Add click effect to card
-            card.addEventListener('click', function() {
-                this.style.transform = 'scale(1.02)';
-                setTimeout(() => {
-                    this.style.transform = '';
-                }, 200);
-            });
-            
-            // Keyboard interaction
-            document.addEventListener('keydown', function(e) {
-                if (e.code === 'Space') {
-                    e.preventDefault();
-                    document.body.style.background = `linear-gradient(135deg, 
-                        hsl(${Math.random() * 360}, 70%, 60%) 0%, 
-                        hsl(${Math.random() * 360}, 70%, 60%) 100%)`;
-                }
-            });
-        });
-    </script>
+<section id="about"><h2>About</h2>
+<p>Software Development Engineer with 1.5 years of experience building Java and Spring Boot microservices for a global investment bank, from legacy REST API migration to event-driven (Kafka, MongoDB) client-onboarding services. I remediate application security vulnerabilities, debug distributed systems through logs and transaction analysis, and optimise database-backed services under concurrent load.</p>
+<p>Off the clock: video games, non-fiction, classical and soundtrack music.</p>
+<p class="dim">Speaks English, Telugu, Hindi (intermediate), French (basic).</p>
+</section>
+
+<section id="experience"><h2>Experience</h2>
+<h3>Software Development Engineer I · Bounteous (client: Morgan Stanley)</h3>
+<p class="dim">May 2025 – present · Bengaluru</p>
+<ul>
+<li>Fixed duplicate task creation in an event-driven onboarding service by tracing it across transaction boundaries and logs, then reordering REST retry logic behind a feature flag.</li>
+<li>Built a new review workbasket end to end (Activiti BPMN workflow, MongoDB migration) with live task updates published to the UI over Kafka.</li>
+<li>Migrated legacy REST APIs to Spring Boot microservices while preserving behaviour and downstream integrations.</li>
+<li>Moved builds from Ant/Ivy to Gradle and upgraded Hibernate 3 to 5.6.5.</li>
+<li>Remediated high-severity security vulnerabilities across production microservices.</li>
+<li>Reworked timeout-prone database enrichment flows to remove service bottlenecks.</li>
+</ul>
+<h3>Software QA Intern · Blinkin</h3>
+<p class="dim">Aug – Oct 2024 · Remote</p>
+<ul><li>Selenium automation for AI model training and validation pipelines; functional, integration and regression testing.</li></ul>
+<h3>Teaching Assistant · IIT Madras</h3>
+<p class="dim">Dec 2023 – Jan 2024</p>
+<ul><li>Mentored 30+ students in C programming.</li></ul>
+<h3>B.Tech, Computer Science (Cyber Security) · SRM Institute of Science and Technology</h3>
+<p class="dim">2021 – 2025 · CGPA 8.89/10</p>
+</section>
+
+<section id="projects"><h2>Projects</h2>
+<h3><a href="https://github.com/syamkarni/House_Hold">Household Services Application</a></h3>
+<p>Multi-role service platform with role-based access, Redis caching and Celery tasks. <span class="dim">Flask, Vue.js, SQLite</span></p>
+<h3>PixCipher</h3>
+<p>Image steganography that spreads the payload with a Binary Lower Triangular Matrix scheme instead of LSB substitution.</p>
+<h3><a href="https://github.com/syamkarni/Go_message">Go Chats</a></h3>
+<p>Command-line messaging with direct and broadcast messages. <span class="dim">Go</span></p>
+<h3><a href="https://github.com/syamkarni/Stock_Page">Stock dashboard</a></h3>
+<p>NSE stock data with graphs. <span class="dim">React, Flask</span></p>
+<h3><a href="https://github.com/syamkarni/tetris">Tetris</a></h3>
+<p>The classic, for web and desktop. <span class="dim">JavaScript</span></p>
+</section>
+
+<section id="skills"><h2>Skills</h2>
+<ul>
+<li><b>Languages:</b> Java, Python, SQL, JavaScript</li>
+<li><b>Frameworks:</b> Spring Boot, Hibernate, JPA, JUnit, Mockito, Flask, Vue.js</li>
+<li><b>Backend:</b> REST APIs, Microservices, Kafka, Activiti BPMN, Redis, Celery, Gradle</li>
+<li><b>Data and tools:</b> MongoDB, MSSQL, PostgreSQL, Sybase, SQLite, Splunk, ZooKeeper, Git, Docker, Linux, Postman</li>
+<li><b>Security:</b> Secure coding, vulnerability remediation, OWASP, Burp Suite</li>
+</ul>
+</section>
+
+<section id="certs"><h2>Certifications</h2>
+<ul>
+<li>Claude Certified Architect – Foundations · Anthropic · Dec 2026</li>
+<li>Certified Ethical Hacker (CEH) · EC-Council · May 2025</li>
+<li>Amazon Machine Learning Summer School · Jul 2024</li>
+</ul>
+</section>
+
+<section id="contact"><h2>Contact</h2>
+<ul>
+<li>Email: <a href="mailto:syamkarni@gmail.com">syamkarni@gmail.com</a></li>
+<li>GitHub: <a href="https://github.com/syamkarni">github.com/syamkarni</a></li>
+<li>LinkedIn: <a href="https://www.linkedin.com/in/dattau/">linkedin.com/in/dattau</a></li>
+</ul>
+</section>
+
+<section id="resume"><h2>Resume</h2>
+<p><a href="resume.pdf">Open resume.pdf</a></p>
+</section>
+</main>
+
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},out=$('out'),input=$('in'),root=document.documentElement;
+var pages=['whoami','about','experience','projects','skills','certs','contact','resume'];
+var names=pages.concat(['help','clear','ls','cat','sudo']);
+var hist=[],pos=0;
+function add(text,cls){var p=document.createElement('p');p.textContent=text;if(cls)p.className=cls;out.appendChild(p);return p}
+function show(id){var c=$(id).cloneNode(true);c.removeAttribute('id');out.appendChild(c)}
+function run(raw){
+  var cmd=raw.trim();if(!cmd)return;
+  hist.push(cmd);pos=hist.length;
+  var echo=add('','cmd'),s=document.createElement('span');s.className='prompt';s.textContent='~$ ';echo.appendChild(s);echo.appendChild(document.createTextNode(cmd));
+  var c=cmd.toLowerCase().replace(/\s+/g,' ');
+  if(c==='clear'){out.textContent='';return}
+  if(pages.indexOf(c)>-1)show(c);
+  else if(c==='help'){add('about  experience  projects  skills  certs  contact  resume');add('whoami  clear  ls  ·  Tab completes, ↑ recalls','dim')}
+  else if(c==='ls')add(pages.slice(1).join('  '));
+  else if(c==='ls -a')add('.flag  '+pages.slice(1).join('  '));
+  else if(c==='cat .flag'){add('ZmxhZ3t5b3VfcmVhZF90aGVfZG90ZmlsZXN9');add('Nearly. You know what that encoding is.','dim')}
+  else if(c==='flag{you_read_the_dotfiles}')add('Correct. Mention it when you write to me.');
+  else if(c.indexOf('cat ')===0&&pages.indexOf(c.slice(4))>-1)show(c.slice(4));
+  else if(c==='sudo hire-me'){add('[sudo] access granted. Opening a channel...');show('contact')}
+  else if(c.indexOf('sudo')===0)add('Permission denied. Try: sudo hire-me','err');
+  else add(cmd+': command not found. Try help','err');
+  echo.scrollIntoView({block:'start'});
+}
+$('line').addEventListener('submit',function(e){e.preventDefault();run(input.value);input.value=''});
+input.addEventListener('keydown',function(e){
+  if(e.key==='ArrowUp'||e.key==='ArrowDown'){e.preventDefault();pos=Math.max(0,Math.min(hist.length,pos+(e.key==='ArrowUp'?-1:1)));input.value=hist[pos]||''}
+  else if(e.key==='Tab'&&input.value&&!e.shiftKey){var m=names.filter(function(n){return n.indexOf(input.value.toLowerCase())===0});if(m.length===1){e.preventDefault();input.value=m[0]}}
+});
+document.querySelector('nav').addEventListener('click',function(e){var c=e.target.getAttribute('data-c');if(c)run(c)});
+$('toggle').addEventListener('click',function(){var p=root.classList.toggle('plain');this.textContent=p?'back to terminal':'skip the terminal';window.scrollTo(0,0)});
+show('whoami');add('Type help, or tap a command below.','dim');
+if(window.matchMedia('(pointer:fine)').matches)input.focus({preventScroll:true});
+})();
+</script>
 </body>
 </html>
